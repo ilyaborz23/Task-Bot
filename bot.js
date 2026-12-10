@@ -2,6 +2,16 @@ import { Bot, InlineKeyboard } from 'grammy'
 import { db } from './db.js'
  
 const bot = new Bot(process.env.BOT_TOKEN)
+
+// make sure the schema is up to date (Railway only runs `npm start`)
+await db.query(`
+  CREATE TABLE IF NOT EXISTS tasks (
+    id SERIAL PRIMARY KEY,
+    text TEXT NOT NULL,
+    done BOOLEAN DEFAULT false
+  )
+`)
+await db.query('ALTER TABLE tasks ADD COLUMN IF NOT EXISTS user_id BIGINT')
  
 bot.command('add', async (ctx) => {
   const text = ctx.match
@@ -61,5 +71,10 @@ bot.on('callback_query:data', async (ctx) => {
 })
 
  
+// log errors instead of stopping the bot
+bot.catch((err) => {
+  console.error('שגיאה בטיפול בעדכון:', err.error)
+})
+
 bot.start()
 console.log('הבוט רץ...')
