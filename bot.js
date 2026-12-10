@@ -29,9 +29,10 @@ bot.command('list', async (ctx) => {
   }
   for (const task of result.rows) {
     const icon = task.done ? '✅' : '⬜'
+    // a done task only needs the delete button
     const keyboard = new InlineKeyboard()
-      .text('✅ בוצע', 'done:' + task.id)
-      .text('🗑 מחק', 'delete:' + task.id)
+    if (!task.done) keyboard.text('✅ בוצע', 'done:' + task.id)
+    keyboard.text('🗑 מחק', 'delete:' + task.id)
     await ctx.reply(icon + ' ' + task.text, { reply_markup: keyboard })
   }
 })
