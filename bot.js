@@ -45,6 +45,21 @@ bot.on('callback_query:data', async (ctx) => {
     await ctx.editMessageText('🗑 המשימה נמחקה')
     ctx.answerCallbackQuery({ text: 'נמחק' })
   }
+  // clear: clearing all tasks
+  if(action === 'clear') {
+    await db.query('DELETE FROM tasks')
+    await ctx.editMessageText('🗑 כל המשימות נמחקו')
+    ctx.answerCallbackQuery({ text: 'נמחקו כל המשימות' })
+  }
+  //count: counting all tasks
+  if(action === 'count') {
+    const result = await db.query('SELECT COUNT(*) FROM tasks')
+    const count = result.rows[0].count
+    await ctx.answerCallbackQuery({ text: `יש ${count} משימות` })
+  }
+ // ctx.from.id
+ 
+
 })
 
  
