@@ -36,6 +36,16 @@ bot.command('list', async (ctx) => {
   }
 })
  
+bot.command('count', async (ctx) => {
+  const result = await db.query('SELECT COUNT(*) FROM tasks WHERE user_id = $1', [ctx.from.id])
+  ctx.reply(`יש ${result.rows[0].count} משימות`)
+})
+
+bot.command('clear', async (ctx) => {
+  const keyboard = new InlineKeyboard().text('🗑 כן, למחוק הכל', 'clear:all')
+  ctx.reply('למחוק את כל המשימות?', { reply_markup: keyboard })
+})
+
 // a click on any button
 bot.on('callback_query:data', async (ctx) => {
   // 'done:2' → ['done', '2']
